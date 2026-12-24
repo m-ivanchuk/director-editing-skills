@@ -7,12 +7,14 @@
 ```text
 director-editing-skills/
 ├── .gitignore
+├── AGENTS.md
 ├── README.md
 └── skills/
     ├── cinematic-editing/
     │   ├── SKILL.md
     │   └── references/
-    │       └── director_preset_template.md
+    │       ├── director_preset_template.md
+    │       └── operator_pipeline.md
     └── edit-george-miller/
         ├── SKILL.md
         └── references/
@@ -27,6 +29,14 @@ director-editing-skills/
 | `edit-george-miller` | Режиссёрский пресет по Джорджу Миллеру (*Mad Max: Fury Road*): *crosshair framing*, *eye-trace* по сетке 3×3, жёсткие векторы X/Z, *undercranking / varispeed*, перкуссионная сшивка, тест без звука и два нулевых табу. |
 
 > Тегать два скилла не нужно: достаточно тегнуть `edit-george-miller` — он автоматически подгружает базовый слой `cinematic-editing` из соседней папки `skills/cinematic-editing/SKILL.md`.
+
+## Вектор использования в агентном пайплайне
+
+Подробная инструкция для агентов зафиксирована в [AGENTS.md](./AGENTS.md) и [operator_pipeline.md](./skills/cinematic-editing/references/operator_pipeline.md):
+
+1. **Pre-Production:** проверка идеи/сценария → монтажный план и режиссура с **названиями шотов** и **таймкодами**.
+2. **QC-рендер:** обязательный запрос рендера с вшитым таймкодом и названием шота для точной привязки.
+3. **Post-Render Audit:** поиск ошибок монтажа, проверка консистентности (персонажи / география / повествование), аудит визуального шума → выдача **`.md`-файла с правками для агента-оператора**.
 
 ---
 

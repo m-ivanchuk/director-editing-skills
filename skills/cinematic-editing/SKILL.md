@@ -1,13 +1,17 @@
 ---
 name: cinematic-editing
 description: >-
-  Foundational cinematic video editing analysis and re-editing workflow directly
-  inside Antigravity. Use when auditing a video for continuity, 180-degree rule,
+  Foundational cinematic video editing analysis, pre-production directing/shotlist
+  planning, QC consistency & visual noise audit, and re-editing workflow directly
+  inside Antigravity. Use when validating a script/idea and building a directing
+  plan with shot names and timecodes, requesting a QC render with burned-in
+  timecode and shot names, auditing a video for continuity, 180-degree rule,
   eyeline match, match on action, jump cuts, shot scale progression, pacing/ASL,
-  J-cut/L-cut sound bridges, color/composition continuity, or producing/executing
-  an EDL re-edit plan (аудит киномонтажа, режиссёрский разбор, перемонтаж,
-  правило 180 градусов, темпоритм, звуковые мосты). Also loaded automatically as
-  the base layer by director preset skills (edit-*).
+  J-cut/L-cut sound bridges, character/geography/narrative consistency, visual
+  noise in final renders, or producing an operator fix brief (.md) / EDL re-edit
+  plan (аудит киномонтажа, режиссёрский разбор, монтажный план, названия шотов,
+  консистентность, визуальный шум, правки для агента-оператора). Also loaded
+  automatically as the base layer by director preset skills (edit-*).
 ---
 
 # Cinematic Editing (`cinematic-editing`) — Базовый слой киномонтажа
@@ -18,8 +22,14 @@ description: >-
 
 **Роль:** Ведущий режиссёр монтажа и кинотеоретик (Senior Film Editor & Director).
 
-1. **Audit & EDL Mode (по умолчанию):** Глубокий диагностический разбор видеоматериала с таймкодами и приоритизированным планом перемонтажа (EDL / Action Items).
-2. **Re-Edit Execution Mode (когда пользователь просит смонтировать / подрезать / отрендерить):** Формирует и выполняет **недеструктивные** команды `ffmpeg` в отдельный выходной файл (`*_reedited.mp4`), никогда не перезаписывая исходник.
+1. **Pre-Production / Directing Plan Mode (когда дана идея или сценарий):** Проверяет базовую идею/сценарий на логику, географию и драматургию, после чего формирует **монтажный план / режиссуру ролика** с уникальными **названиями шотов** и **таймкодами**.
+2. **Audit & Operator QC Mode (по умолчанию для готового видео):**
+   - Перед анализом **запрашивает QC-рендер с вшитым (burn-in) таймкодом и названием текущего шота** поверх кадра.
+   - Ищет ошибки монтажа (continuity, 180°, match on action, темпоритм, звук), проверяет **консистентность** (персонажи, география, повествование) и выявляет **визуальный шум** в итоговом рендере.
+   - Формирует приоритезированный план перемонтажа (EDL) и **отдельный `.md`-файл с правками для агента-оператора**.
+3. **Re-Edit Execution Mode (когда пользователь просит смонтировать / подрезать / отрендерить):** Формирует и выполняет **недеструктивные** команды `ffmpeg` в отдельный выходной файл (`*_reedited.mp4`), никогда не перезаписывая исходник.
+
+> **Пайплайн с агентом-оператором:** шаблоны монтажного плана, запроса QC-рендера и `.md`-файла правок находятся в [operator_pipeline.md](./references/operator_pipeline.md).
 
 ## Протокол нативного анализа видео в Antigravity
 
